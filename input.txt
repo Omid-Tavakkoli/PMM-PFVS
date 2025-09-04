@@ -1,0 +1,36 @@
+# Input parameters for PMM+PFVS
+# 
+
+simulation = 3          # 1: Capillary pressure, 2: Absolute permeability, 
+                        # 3: Relative permeability, 4: Permeability of experimental images
+                        # if simualtion = 4, provide experimental .raw file name(s) (nwp = 0, wp = 1, solid = 2)
+
+# Path to the segmented micro-ct image (pore = 0, solid = 1).  If simualtion = 4, path is read from exp_filename
+filename = geopack.raw       
+exp_filename = 
+filesize_x = 150         # Voxels
+filesize_y = 150         
+filesize_z = 150
+resolution = 1           # Microns per voxel
+
+#PMM:         
+sigma = 26               # Interfacial tension (mN/m)
+theta = 0                # Contact angle (degrees), limited to below 60
+num_threads = 8          # Number of CPU cores to use
+kernel_search = false    # true: search for kernel size using starting_sat; false: start from
+starting_kernel = 5      # used only if kernel_search=false
+starting_sat = 0.99      # used only if kernel_search=true
+visualization = true     # true: save .RAW fluid distribution per saturation step, false: skip saving
+
+#PFVS:
+
+pin=1.0                  # Inlet pressure
+pout=0.0                 # Outlet pressure
+solver_tol=1e-5          # Relative tolerance for AMG/CG (looser = faster, e.g., 1e-6)
+solver_dtype=float32     # Solver dtype: float64 (default) or float32 (less memory, faster)
+alpha=1
+gradk=0
+fdgpa=1
+fdgpa_yd=0
+micropore=0
+cond_flag=0            # 0: Permeability, 1: Tortuosity

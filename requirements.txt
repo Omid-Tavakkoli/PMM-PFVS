@@ -1,0 +1,8 @@
+numpy
+scipy
+scikit-image
+matplotlib
+seaborn
+pyamg
+tifffile
+imageio
