@@ -34,6 +34,13 @@ conda create -n pmm-pfvs python=3.11 numpy scipy scikit-image matplotlib seaborn
 conda activate pmm-pfvs
 ```
 
+### Input files
+
+| File | Purpose |
+|------|---------|
+| **`geopack.raw`** | 3D binary image (uint8) of the porous medium:<br>0 = pore, 1 = solid. |
+| **`input.txt`** | Run-time parameters (plain text `key = value`). Default template is committed. |
+
 ### Input parameters (input.txt)
 A simple key = value text file drives all runs. Important fields:
 
