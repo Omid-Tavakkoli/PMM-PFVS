@@ -51,7 +51,7 @@ A simple key = value text file drives all runs. Important fields:
   - `resolution`: microns per voxel
 
 - **PMM**:
-  - `sigma` (mN/m), `theta` (deg, <= 60), `num_threads`, `kernel_search` (true/false), `starting_kernel`, `starting_sat`, `visualization`
+  - `sigma` (mN/m), `theta` (deg, <= 60), `num_threads`, `kernel_search` (true/false), `starting_kernel`, `starting_sat`, `visualization`, `MICP` (true: all six faces are inlet and outlet; false: inlet z = 0, outlet z = end)
 
 - **PFVS**:
   - `pin`, `pout`, `solver_tol`, `solver_dtype` (float64/float32), `micropore`, `cond_flag` (0: permeability/1: tortuosity)
