@@ -20,7 +20,7 @@ The combined pipeline lets you compute:
 
 ### Installation
 
-1) Python 3.9+ recommended.
+1) Python 3.10+ required.
 2) Install dependencies:
 - **pip**:
 
