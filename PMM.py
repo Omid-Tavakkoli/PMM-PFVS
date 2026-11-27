@@ -260,11 +260,14 @@ def compute_saturation_parallel(
     num_workers: int,
     mask: np.ndarray | None = None,
     micp: bool = False,
+    prev_comb: np.ndarray | None = None,
 ) -> Tuple[float, np.ndarray, np.ndarray]:
     """
     Compute saturation and return (sat, comb, new_mask).
 
     *micp* = True uses all six faces as inlet and outlet.
+    *prev_comb* = phase map from the previous (larger) kernel; its non-wetting
+    voxels are kept, so a voxel invaded once stays invaded as Pc increases.
     """
     theta_rad = math.radians(theta)
     r_solid = max(round(k * math.cos(theta_rad)), 1)
@@ -291,6 +294,12 @@ def compute_saturation_parallel(
     # Apply previous trapped mask
     if mask is not None:
         comb[mask == 0] = 1
+
+    # Keep non-wetting phase from the previous kernel (drainage is irreversible).
+    # Without this, wall-corner voxels reached by the larger voxel sphere but not
+    # by the smaller one revert to wetting phase and Sw can rise with Pc.
+    if prev_comb is not None:
+        comb[prev_comb == 0] = 0
 
     # 5) Trapped WP (no path to any outlet face)
     trapped = _trapped_wetting_phase(comb, outlet_faces)
@@ -498,7 +507,7 @@ def main():
     consecutive_small_changes = 0
     while current_k > 1:
         next_k = current_k - 1
-        sat_next, comb_next, mask_global = compute_saturation_parallel(domain_full, next_k, theta, num_workers, mask_global, micp=micp_flag)
+        sat_next, comb_next, mask_global = compute_saturation_parallel(domain_full, next_k, theta, num_workers, mask_global, micp=micp_flag, prev_comb=comb_full)
         if visualization_flag:
             if sat_next >= 1.0:
                 print(f"Kernel {next_k} -> sat {sat_next:.4f}")
